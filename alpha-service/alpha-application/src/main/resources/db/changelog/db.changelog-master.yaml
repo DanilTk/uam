@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: ddl/create-table-set-quartz.yaml
+      relativeToChangelogFile: true

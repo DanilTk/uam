@@ -1,0 +1,18 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: omega-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/uap
+    username: uap_admin
+    password: pass
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        default_schema: omega_service
+      show-sql: false
+    open-in-view: false

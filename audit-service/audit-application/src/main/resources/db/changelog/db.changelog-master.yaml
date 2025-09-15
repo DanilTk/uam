@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: ddl/20250914-001-create-audit-trail-table.yaml
+      relativeToChangelogFile: true

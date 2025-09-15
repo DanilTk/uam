@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20250914-001-create-audit-trail-table
+      author: danil tkachenko
+      changes:
+        - createTable:
+            schemaName: audit_service
+            tableName: audit_trail
+            columns:
+              - column:
+                  name: uuid
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_audit_trail_uid_id
+              - column:
+                  name: user_id
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: action
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: old_value
+                  type: text
+              - column:
+                  name: new_value
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(20)
+              - column:
+                  name: source_ip
+                  type: varchar(45)
+              - column:
+                  name: user_agent
+                  type: text
+              - column:
+                  name: service_name
+                  type: varchar(100)
+              - column:
+                  name: correlation_id
+                  type: varchar(100)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: current_datetime
+      comment: Create audit trail table for tracking system changes

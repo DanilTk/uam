@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-set-quartz
+      author: Dan Tkachenko
+      changes:
+        - sqlFile:
+            path: ../data/table-set-quartz.sql
+            relativeToChangelogFile: true
