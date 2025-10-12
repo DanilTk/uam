@@ -1,0 +1,35 @@
+@namespace("com.uap.avro.common")
+protocol CommonEnvelopeProtocol {
+
+	import idl "../CommonSagaProtocol.avdl";
+
+	record Header {
+		uuid messageId;
+		string correlationId;
+		string serviceName;
+		string? destinationTopicName = null;
+		string? schemaFullName = null;
+		string? eventName = null;
+	}
+
+	record Extensions {
+		map<string> extensionDetails;
+	}
+
+	record Processing {
+		DlqDetail dlqDetail;
+		com.uap.avro.saga.SagaDefinition? sagaDefinition = null;
+		string processingNode;
+	}
+
+	record DlqDetail {
+		int retryCount;
+		int maxRetries;
+		boolean retryable = false;
+		ProcessingStatus status;
+	}
+
+	enum ProcessingStatus {
+		NEW, RETRYING, MANUAL_REQUIRED, PERMAFAIL, FAILED, ERROR
+	}
+}

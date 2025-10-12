@@ -6,8 +6,8 @@ import org.zalando.logbook.Correlation;
 import org.zalando.logbook.HttpLogWriter;
 import org.zalando.logbook.Precorrelation;
 
-import static com.uap.shared.web.config.LoggerName.REQUEST_LOGGER;
-import static com.uap.shared.web.config.LoggerName.RESPONSE_LOGGER;
+import static com.uap.shared.logging.LoggerName.REQUEST_LOGGER;
+import static com.uap.shared.logging.LoggerName.RESPONSE_LOGGER;
 
 public class LogbookWriter implements HttpLogWriter {
 	private final Logger requestLogger = LoggerFactory.getLogger(REQUEST_LOGGER.name());

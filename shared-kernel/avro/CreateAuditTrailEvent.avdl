@@ -1,0 +1,25 @@
+@namespace("com.uap.avro.audit")
+protocol CreateAuditTrailEventProtocol {
+
+	record CreateAuditTrailEvent {
+		string? userId = null;
+		string? action = null;
+		string? userName = null;
+		string? targetEntity = null;
+		string? targetId = null;
+		string? oldValue = null;
+		string? newValue = null;
+		string? status = null;
+		string? errorMessage = null;
+		string? sourceIp = null;
+		string? userAgent = null;
+		string? serviceName = null;
+		string? correlationId = null;
+		string? requestPath = null;
+		string? requestMethod = null;
+		string? clientAgent = null;
+		local_timestamp_ms? actionDate = null;
+		local_timestamp_ms? createdAt = null;
+	}
+
+}

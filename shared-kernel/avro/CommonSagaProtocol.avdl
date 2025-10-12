@@ -1,0 +1,39 @@
+@namespace("com.uap.avro.saga")
+protocol CommonSagaProtocol {
+
+	enum SagaStepStatus {
+		PENDING, // not started
+		ACTIVE, // currently executing
+		COMPLETED, // finished successfully
+		FAILED, // failed execution
+		COMPENSATED, // rollback executed
+		SKIPPED// intentionally skipped
+	}
+
+	record SagaStep {
+		uuid uuid; // unique per step execution (same as messageId of event)
+		string stepName; // e.g. OUT_CREATE_ORDER, IN_RESERVE_STOCK, OUT_COMPENSATE_RELEASE_STOCK
+		string topicName; // e.g. OUT_CREATE_ORDER, IN_RESERVE_STOCK, OUT_COMPENSATE_RELEASE_STOCK
+		string serviceName; // owning service
+		SagaStepStatus status; // lifecycle of this step
+		boolean compensatable = false; // can this step be rolled back?
+		string? compensationStep = null; // explicit compensation step name
+		local_timestamp_ms? eventTimestamp = null; // when event was published or consumed
+	}
+
+	record SagaDefinition {
+		uuid uuid; // UUID of saga (from first step)
+		string sagaName; // business name, e.g. CreateOrderSaga
+		SagaStatus sagaStatus; // overall saga lifecycle state
+		array<SagaStep> steps; // forward and compensation steps
+	}
+
+	enum SagaStatus {
+		NEW, // saga just created, first step ACTIVE but not completed yet
+		IN_PROGRESS, // at least one step completed, saga is running
+		COMPLETED, // all steps done successfully
+		FAILED, // saga failed, not compensatable
+		COMPENSATED, // saga failed, compensations applied successfully
+		MANUAL_REQUIRED// compensation or retries failed, ops must intervene
+	}
+}

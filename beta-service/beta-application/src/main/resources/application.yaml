@@ -1,0 +1,52 @@
+common:
+  kafka:
+    broker-url: localhost:29092
+    schema-registry-url: http://localhost:8086
+
+server:
+  port: 8083
+
+spring:
+  application:
+    name: beta-service
+
+  cloud:
+    stream:
+      default:
+        content-type: application/*+avro
+        producer:
+          use-native-encoding: true
+        consumer:
+          use-native-decoding: true
+      kafka:
+        binder:
+          brokers: ${common.kafka.broker-url}
+          auto-create-topics: true
+          configuration:
+            acks: all
+            sasl.mechanism: PLAIN
+          producerProperties:
+            schema.registry.url: ${common.kafka.schema-registry-url}
+            key.serializer: org.apache.kafka.common.serialization.StringSerializer
+            value.serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+            use.latest.schema: true
+            auto.register.schemas: true
+          consumerProperties:
+            schema.registry.url: ${common.kafka.schema-registry-url}
+            key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value.deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+            spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+            specific.avro.reader: true
+      dynamic-destinations: true
+      bindings:
+        consumeExampleEvent-in-0:
+          destination:  example-event
+        eventDlq-out-0:
+          destination: event-dlq   # Universal DLQ topic
+
+backend:
+  kafka:
+    dlq:
+      max-retries: 3
+    topic:
+      audit: audit-trail-events

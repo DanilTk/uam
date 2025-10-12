@@ -1,0 +1,22 @@
+@namespace("com.uap.avro.common")
+protocol DlqEnvelopeProtocol {
+
+	import idl "CommonEnvelope.avdl";
+
+	record DlqEventEnvelope {
+		com.uap.avro.common.Header header;
+		com.uap.avro.common.Processing processing;
+		com.uap.avro.common.Extensions extensions;
+
+		string bodyJson;
+		array<ErrorEntry> errors = [];
+	}
+
+	record ErrorEntry {
+		string message;
+		string service;
+		string? stackTrace = null;
+		local_timestamp_ms timestamp;
+	}
+
+}

@@ -90,6 +90,5 @@ $RECYCLE.BIN/
 *.db
 
 ### Spring Boot ###
-application-*.yaml
-!application.yaml
 .env
+TODO.md

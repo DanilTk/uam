@@ -1,29 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>com.uap</groupId>
-        <artifactId>universal-architecture-playbook</artifactId>
-        <version>${revision}</version>
-        <relativePath>../pom.xml</relativePath>
-    </parent>
+  <parent>
+    <groupId>com.uap</groupId>
+    <artifactId>universal-architecture-playbook</artifactId>
+    <version>${revision}</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
 
-    <artifactId>audit-service</artifactId>
-    <packaging>pom</packaging>
+  <artifactId>audit-service</artifactId>
+  <packaging>pom</packaging>
 
-    <modules>
-        <module>audit-data</module>
-        <module>audit-application</module>
-    </modules>
-
-    <dependencies>
-        <dependency>
-            <groupId>com.uap</groupId>
-            <artifactId>shared-kernel</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
+  <modules>
+    <module>audit-application</module>
+    <module>audit-domain</module>
+    <module>audit-data</module>
+    <module>audit-messaging</module>
+    <module>audit-web</module>
+  </modules>
 </project>

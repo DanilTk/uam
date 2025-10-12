@@ -1,0 +1,13 @@
+@namespace("com.uap.avro.envelope")
+protocol CreateAuditTrailEventEnvelopeProtocol {
+
+	import idl "CommonEnvelope.avdl";
+	import idl "../CreateAuditTrailEvent.avdl";
+
+	record CreateAuditTrailEventEnvelope {
+		com.uap.avro.common.Header header;
+		com.uap.avro.common.Processing processing;
+		com.uap.avro.common.Extensions extensions;
+		com.uap.avro.audit.CreateAuditTrailEvent body;
+	}
+}

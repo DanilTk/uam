@@ -1,0 +1,95 @@
+common:
+  kafka:
+    broker-url: localhost:29092
+    schema-registry-url: http://localhost:8086
+
+server:
+  port: 8084
+
+spring:
+  application:
+    name: dlq-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/uap
+    username: uap_admin
+    password: pass
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        default_schema: quartz
+      show-sql: false
+    open-in-view: false
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: dlq
+      username: uap_admin
+      password: pass
+      authentication-database: admin
+      auto-index-creation: true
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+      org.quartz.jobStore.tablePrefix: quartz.QRTZ_
+      org.quartz.jobStore.isClustered: false
+      org.quartz.scheduler.instanceId: AUTO
+      org.quartz.scheduler.instanceName: dlq-scheduler
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: quartz
+    liquibase-schema: quartz
+
+  cloud:
+    function:
+      definition: consumeDlqEvent
+    stream:
+      default:
+        content-type: application/*+avro
+        producer:
+          use-native-encoding: true
+        consumer:
+          use-native-decoding: true
+      kafka:
+        binder:
+          brokers: ${common.kafka.broker-url}
+          auto-create-topics: true
+          configuration:
+            acks: all
+            sasl.mechanism: PLAIN
+          producerProperties:
+            schema.registry.url: ${common.kafka.schema-registry-url}
+            key.serializer: org.apache.kafka.common.serialization.StringSerializer
+            value.serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+            use.latest.schema: true
+            auto.register.schemas: true
+          consumerProperties:
+            schema.registry.url: ${common.kafka.schema-registry-url}
+            key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value.deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+            spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+            specific.avro.reader: true
+      dynamic-destinations: true
+
+backend:
+  kafka:
+    dlq:
+      max-retries: 3
+    topic:
+      audit: audit-trail-events
+  schedule:
+    dlq-job:
+      job-key: dlqJob
+      cron: '0 * * ? * * *'
+      enabled: false

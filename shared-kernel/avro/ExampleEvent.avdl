@@ -1,0 +1,17 @@
+@namespace("com.uap.avro.domain")
+protocol ExampleEvents {
+
+	record ExampleMetadataEvent {
+		string eventId;
+		string source;
+		local_timestamp_ms? timestamp;
+		array<ExampleItem> items;
+	}
+
+	record ExampleItem {
+		string id;
+		string name;
+		int count;
+		double value;
+	}
+}

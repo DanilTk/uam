@@ -1,0 +1,13 @@
+@namespace("com.uap.avro.envelope")
+protocol ExampleEventEnvelopeProtocol {
+
+	import idl "CommonEnvelope.avdl";
+	import idl "../ExampleEvent.avdl";
+
+	record ExampleEventEnvelope {
+		com.uap.avro.common.Header header;
+		com.uap.avro.common.Processing processing;
+		com.uap.avro.common.Extensions extensions;
+		com.uap.avro.domain.ExampleMetadataEvent body;
+	}
+}

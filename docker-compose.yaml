@@ -1,10 +1,28 @@
 services:
+  mongodb:
+    profiles:
+      - infrastructure
+    image: mongo:7.0.7
+    container_name: mongodb
+    restart: on-failure
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: uap_admin
+      MONGO_INITDB_ROOT_PASSWORD: pass
+      MONGO_INITDB_DATABASE: dlq
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   db:
     profiles:
-      - default
-    labels:
-      - data
-    image: postgres:16.3-alpine
+      - infrastructure
+    image: postgres:17.6-alpine
     container_name: db
     restart: on-failure
     environment:
@@ -63,6 +81,20 @@ services:
       timeout: 5s
       retries: 5
 
+  schema-registry:
+    profiles:
+      - infrastructure
+    image: confluentinc/cp-schema-registry:latest
+    container_name: schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8086:8086"
+    environment:
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka:9092
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8086
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+
   kafka-ui:
     profiles:
       - infrastructure
@@ -72,16 +104,19 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+      schema-registry:
+        condition: service_started
     ports:
       - "8090:8080"
     environment:
       KAFKA_CLUSTERS_0_NAME: "local"
       KAFKA_CLUSTERS_0_BOOTSTRAP_SERVERS: "kafka:9092"
       KAFKA_CLUSTERS_0_ZOOKEEPER: "zookeeper:2181"
+      KAFKA_CLUSTERS_0_SCHEMA_REGISTRY: "http://schema-registry:8086"
 
   elasticsearch:
     profiles:
-      - infrastructure
+      - observability
     image: elasticsearch:8.17.2
     container_name: elasticsearch
     environment:
@@ -101,7 +136,7 @@ services:
 
   logstash:
     profiles:
-      - infrastructure
+      - observability
     image: logstash:8.17.2
     container_name: logstash
     volumes:
@@ -118,7 +153,7 @@ services:
 
   kibana:
     profiles:
-      - infrastructure
+      - observability
     image: kibana:8.17.2
     container_name: kibana
     ports:
@@ -133,3 +168,4 @@ services:
 volumes:
   elasticsearch-data:
   postgres-data:
+  mongodb-data:

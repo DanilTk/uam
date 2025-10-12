@@ -2,6 +2,7 @@ databaseChangeLog:
   - changeSet:
       id: 20250914-001-create-audit-trail-table
       author: danil tkachenko
+      comment: Create audit trail table for tracking system changes
       changes:
         - createTable:
             schemaName: audit_service
@@ -13,12 +14,10 @@ databaseChangeLog:
                   constraints:
                     primaryKey: true
                     nullable: false
-                    primaryKeyName: pk_audit_trail_uid_id
+                    primaryKeyName: pk_audit_trail_uid
               - column:
                   name: user_id
                   type: varchar(100)
-                  constraints:
-                    nullable: false
               - column:
                   name: action
                   type: varchar(100)
@@ -46,7 +45,18 @@ databaseChangeLog:
                   name: correlation_id
                   type: varchar(100)
               - column:
+                  name: request_path
+                  type: varchar(255)
+              - column:
+                  name: request_method
+                  type: varchar(100)
+              - column:
+                  name: client_agent
+                  type: varchar(255)
+              - column:
+                  name: action_date
+                  type: timestamp with time zone
+              - column:
                   name: created_at
                   type: timestamp with time zone
                   defaultValueComputed: current_datetime
-      comment: Create audit trail table for tracking system changes

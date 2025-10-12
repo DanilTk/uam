@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<included>
+    <logger name="REQUEST_LOGGER" level="DEBUG" additivity="false">
+        <appender-ref ref="${custom.appender}"/>
+    </logger>
+
+    <logger name="RESPONSE_LOGGER" level="DEBUG" additivity="false">
+        <appender-ref ref="${custom.appender}"/>
+    </logger>
+
+    <logger name="EVENT_LOGGER" level="INFO" additivity="false">
+        <appender-ref ref="${custom.appender}"/>
+    </logger>
+
+    <logger name="EVENT_AGGREGATOR_LOGGER" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE_APPENDER"/>
+    </logger>
+
+    <logger name="io.confluent.kafka" level="WARN"/>
+    <logger name="org.apache.kafka" level="WARN"/>
+    <logger name="org.springframework.cloud.stream.binder" level="WARN"/>
+    <logger name="org.springframework" level="INFO"/>
+    <logger name="org.hibernate" level="INFO"/>
+    <logger name="com.zaxxer.hikari" level="INFO"/>
+    <logger name="org.quartz" level="INFO"/>
+    <logger name="org.zalando.logbook" level="TRACE"/>
+</included>

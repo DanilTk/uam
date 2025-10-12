@@ -1,210 +1,345 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
-		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-	<groupId>com.uap</groupId>
-	<artifactId>universal-architecture-playbook</artifactId>
-	<version>${revision}</version>
-	<packaging>pom</packaging>
+  <groupId>com.uap</groupId>
+  <artifactId>universal-architecture-playbook</artifactId>
+  <version>${revision}</version>
+  <packaging>pom</packaging>
 
-	<modules>
-		<module>shared-kernel</module>
-		<module>alpha-service</module>
-		<module>omega-service</module>
-		<module>audit-service</module>
-	</modules>
+  <modules>
+    <module>shared-kernel</module>
+    <module>alpha-service</module>
+    <module>beta-service</module>
+    <module>omega-service</module>
+    <module>audit-service</module>
+    <module>dlq-service</module>
+  </modules>
 
-	<properties>
-		<revision>1.0-SNAPSHOT</revision>
-		<maven.compiler.source>17</maven.compiler.source>
-		<maven.compiler.target>17</maven.compiler.target>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<spring-boot.version>3.1.4</spring-boot.version>
-		<spring.dotenv.version>4.0.0</spring.dotenv.version>
-		<lombok.version>1.18.30</lombok.version>
-		<maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
-		<dependency-check-maven.version>9.0.2</dependency-check-maven.version>
-		<cyclonedx-maven-plugin.version>2.7.10</cyclonedx-maven-plugin.version>
-		<logbook.version>3.12.3</logbook.version>
-		<commons-lang.version>3.18.0</commons-lang.version>
-	</properties>
+  <properties>
+    <revision>1.0-SNAPSHOT</revision>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.zalando</groupId>
-				<artifactId>logbook-api</artifactId>
-				<version>${logbook.version}</version>
-				<scope>compile</scope>
-			</dependency>
+    <spring-boot.version>3.5.5</spring-boot.version>
+    <spring.dotenv.version>4.0.0</spring.dotenv.version>
 
+    <liquibase.version>4.33.0</liquibase.version>
 
-			<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
-			<dependency>
-				<groupId>org.apache.commons</groupId>
-				<artifactId>commons-lang3</artifactId>
-				<version>${commons-lang.version}</version>
-			</dependency>
+    <logbook.version>3.12.3</logbook.version>
+    <logstash-logback-encoder.version>8.0</logstash-logback-encoder.version>
 
-			<dependency>
-				<groupId>org.zalando</groupId>
-				<artifactId>logbook-spring-boot-starter</artifactId>
-				<version>${logbook.version}</version>
-			</dependency>
+    <lombok.version>1.18.40</lombok.version>
+    <guava.version>33.4.8-jre</guava.version>
+    <commons.version>3.18.0</commons.version>
+    <logbook-spring-boot-webflux-autoconfigure.version>3.12.3</logbook-spring-boot-webflux-autoconfigure.version>
 
-			<dependency>
-				<groupId>me.paulschwarz</groupId>
-				<artifactId>spring-dotenv</artifactId>
-				<version>${spring.dotenv.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-dependencies</artifactId>
-				<version>${spring-boot.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
+    <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+    <dependency-check-maven.version>9.2.0</dependency-check-maven.version>
+    <cyclonedx-maven-plugin.version>2.9.1</cyclonedx-maven-plugin.version>
+    <sortpom-maven-plugin.version>3.3.0</sortpom-maven-plugin.version>
+    <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
+    <avro.version>1.12.0</avro.version>
+    <kafka-avro-serializer.version>8.0.0</kafka-avro-serializer.version>
+    <spring-cloud.version>2025.0.0</spring-cloud.version>
+    <mapstruct.version>1.6.3</mapstruct.version>
+    <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+  </properties>
 
-	<dependencies>
-		<dependency>
-			<groupId>me.paulschwarz</groupId>
-			<artifactId>spring-dotenv</artifactId>
-		</dependency>
+  <dependencyManagement>
+    <dependencies>
 
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<version>${lombok.version}</version>
-			<scope>provided</scope>
-		</dependency>
-	</dependencies>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
 
-	<build>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>org.springframework.boot</groupId>
-					<artifactId>spring-boot-maven-plugin</artifactId>
-					<version>${spring-boot.version}</version>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>${maven-compiler-plugin.version}</version>
-				<configuration>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-							<version>${lombok.version}</version>
-						</path>
-					</annotationProcessorPaths>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>com.github.ekryd.sortpom</groupId>
-				<artifactId>sortpom-maven-plugin</artifactId>
-				<version>3.3.0</version>
-				<configuration>
-					<lineSeparator>\r\n</lineSeparator>
-					<sortDependencies>groupId, artifactId</sortDependencies>
-					<createBackupFile>false</createBackupFile>
-				</configuration>
-				<executions>
-					<execution>
-						<goals>
-							<goal>sort</goal>
-						</goals>
-						<phase>verify</phase>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>flatten-maven-plugin</artifactId>
-				<version>1.5.0</version>
-				<configuration>
-					<updatePomFile>true</updatePomFile>
-					<flattenMode>resolveCiFriendliesOnly</flattenMode>
-					<outputDirectory>${project.build.directory}</outputDirectory>
-				</configuration>
-				<executions>
-					<execution>
-						<id>flatten</id>
-						<phase>process-resources</phase>
-						<goals>
-							<goal>flatten</goal>
-						</goals>
-					</execution>
-					<execution>
-						<id>flatten.clean</id>
-						<phase>clean</phase>
-						<goals>
-							<goal>clean</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
+      <dependency>
+        <groupId>io.confluent</groupId>
+        <artifactId>kafka-avro-serializer</artifactId>
+        <version>${kafka-avro-serializer.version}</version>
+      </dependency>
 
-			<!-- OWASP Dependency-Check Maven Plugin:
-				   - Scans all Maven dependencies (direct + transitive)
-					 against the NVD (National Vulnerability Database).
-				   - Detects known CVEs (Common Vulnerabilities and Exposures).
-				   - Generates reports in HTML, XML, and JSON formats under /target.
+      <dependency>
+        <groupId>me.paulschwarz</groupId>
+        <artifactId>spring-dotenv</artifactId>
+        <version>${spring.dotenv.version}</version>
+      </dependency>
 
-				 Usage:
-				   - Run with: mvn clean verify
-				   - Reports: target/dependency-check-report.html
-				   - Configure NVD API key via:
-					   <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
-				   - Can be integrated into CI/CD pipelines to block builds
-					 if severe vulnerabilities are detected.
- 			-->
-<!--			<plugin>-->
-<!--				<groupId>org.owasp</groupId>-->
-<!--				<artifactId>dependency-check-maven</artifactId>-->
-<!--				<version>${dependency-check-maven.version}</version>-->
-<!--				<executions>-->
-<!--					<execution>-->
-<!--						<goals>-->
-<!--							<goal>check</goal>-->
-<!--						</goals>-->
-<!--					</execution>-->
-<!--				</executions>-->
-<!--			</plugin>-->
+      <dependency>
+        <groupId>net.logstash.logback</groupId>
+        <artifactId>logstash-logback-encoder</artifactId>
+        <version>${logstash-logback-encoder.version}</version>
+      </dependency>
 
-			<!--
-				CycloneDX SBOM Maven Plugin:
-				  - Generates a Software Bill of Materials (SBOM) in CycloneDX format.
-				  - Provides both XML and JSON BOM files in /target (bom.xml, bom.json).
-				  - SBOMs can be used by tools like OWASP Dependency-Track,
-					Snyk, Mend.io, or Sonatype to continuously monitor dependencies.
+      <dependency>
+        <groupId>org.apache.avro</groupId>
+        <artifactId>avro</artifactId>
+        <version>${avro.version}</version>
+      </dependency>
 
-				Usage:
-				  - Run with: mvn cyclonedx:makeAggregateBom
-				  - Default phase: verify (runs automatically with mvn verify)
-				  - Output: target/bom.xml, target/bom.json
-				  - Useful for supply chain security and compliance requirements.
-			-->
-			<plugin>
-				<groupId>org.cyclonedx</groupId>
-				<artifactId>cyclonedx-maven-plugin</artifactId>
-				<version>${cyclonedx-maven-plugin.version}</version>
-				<executions>
-					<execution>
-						<phase>verify</phase>
-						<goals>
-							<goal>makeAggregateBom</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-	</build>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>${commons.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.liquibase</groupId>
+        <artifactId>liquibase-core</artifactId>
+        <version>${liquibase.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.mapstruct</groupId>
+        <artifactId>mapstruct</artifactId>
+        <version>${mapstruct.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.mapstruct</groupId>
+        <artifactId>mapstruct-processor</artifactId>
+        <version>${mapstruct.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>${lombok.version}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok-mapstruct-binding</artifactId>
+        <version>${lombok-mapstruct-binding.version}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.zalando</groupId>
+        <artifactId>logbook-spring-boot-starter</artifactId>
+        <version>${logbook.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.zalando</groupId>
+        <artifactId>logbook-spring-boot-webflux-autoconfigure</artifactId>
+        <version>${logbook-spring-boot-webflux-autoconfigure.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>me.paulschwarz</groupId>
+      <artifactId>spring-dotenv</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct-processor</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok-mapstruct-binding</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+  </dependencies>
+
+  <repositories>
+    <repository>
+      <id>confluent</id>
+      <url>https://packages.confluent.io/maven/</url>
+    </repository>
+  </repositories>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${maven-compiler-plugin.version}</version>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+
+            <path>
+              <groupId>org.mapstruct</groupId>
+              <artifactId>mapstruct-processor</artifactId>
+              <version>${mapstruct.version}</version>
+            </path>
+
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>com.github.ekryd.sortpom</groupId>
+        <artifactId>sortpom-maven-plugin</artifactId>
+        <version>${sortpom-maven-plugin.version}</version>
+        <configuration>
+          <lineSeparator>\r\n</lineSeparator>
+          <sortDependencies>groupId, artifactId</sortDependencies>
+          <createBackupFile>false</createBackupFile>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>sort</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>flatten-maven-plugin</artifactId>
+        <version>${flatten-maven-plugin.version}</version>
+        <configuration>
+          <updatePomFile>true</updatePomFile>
+          <flattenMode>resolveCiFriendliesOnly</flattenMode>
+          <outputDirectory>${project.build.directory}</outputDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <id>flatten</id>
+            <goals>
+              <goal>flatten</goal>
+            </goals>
+            <phase>process-resources</phase>
+          </execution>
+
+          <execution>
+            <id>flatten.clean</id>
+            <goals>
+              <goal>clean</goal>
+            </goals>
+            <phase>clean</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- OWASP Dependency-Check Maven Plugin:
+						 - Scans all Maven dependencies (direct + transitive)
+						   against the NVD (National Vulnerability Database).
+						 - Detects known CVEs (Common Vulnerabilities and Exposures).
+						 - Generates reports in HTML, XML, and JSON formats under /target.
+
+					   Usage:
+						 - Run with: mvn clean verify
+						 - Reports: target/dependency-check-report.html
+						 - Configure NVD API key via:
+							 <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
+						 - Can be integrated into CI/CD pipelines to block builds
+						   if severe vulnerabilities are detected.
+				   -->
+      <plugin>
+        <groupId>org.owasp</groupId>
+        <artifactId>dependency-check-maven</artifactId>
+        <version>${dependency-check-maven.version}</version>
+        <configuration>
+          <formats>
+            <format>HTML</format>
+            <format>JSON</format>
+          </formats>
+          <connectionTimeout>10000</connectionTimeout>
+          <failOnError>true</failOnError>
+          <nvdApiKey>${NVD_API_KEY}</nvdApiKey>
+          <skip>true</skip>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- CycloneDX SBOM Maven Plugin:
+						- Generates a Software Bill of Materials (SBOM) in CycloneDX format.
+						- Provides both XML and JSON BOM files in /target (bom.xml, bom.json).
+						- SBOMs can be used by tools like OWASP Dependency-Track,
+						  Snyk, Mend.io, or Sonatype to continuously monitor dependencies.
+
+					  Usage:
+						- Run with: mvn cyclonedx:makeAggregateBom
+						- Default phase: verify (runs automatically with mvn verify)
+						- Output: target/bom.xml, target/bom.json
+						- Useful for supply chain security and compliance requirements.
+				  -->
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>${cyclonedx-maven-plugin.version}</version>
+        <configuration>
+          <skip>true</skip>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>makeAggregateBom</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

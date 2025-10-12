@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty scope="context" name="applicationName" source="spring.application.name"/>
+
+    <springProfile name="local">
+        <property name="custom.appender" value="CONSOLE_APPENDER"/>
+
+        <appender name="CONSOLE_APPENDER" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>
+                    %magenta(%d{yyyy-MM-dd} %-12d{HH:mm:ss.SSS}) %highlight(%-5p) [%15.15thread] [correlation-id: %X{X-Correlation-Id}] [request-id: %X{request-id}] --- %cyan(%logger{25}) - %yellow(%class.%method:%L) : %msg%ex{full}%n
+                </pattern>
+            </encoder>
+        </appender>
+
+        <include resource="loggers-common.xml"/>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE_APPENDER"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="!local">
+        <property name="custom.appender" value="ELASTIC_CONSOLE_APPENDER"/>
+
+        <appender name="ELASTIC_CONSOLE_APPENDER" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+            <destination>logstash:5044</destination>
+            <includeCallerData>true</includeCallerData>
+            <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+                <providers>
+                    <timestamp>
+                        <fieldName>timestamp</fieldName>
+                    </timestamp>
+                    <pattern>
+                        <pattern>
+                            {
+                            "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSSZ}",
+                            "level": "%level",
+                            "logger": "%logger",
+                            "thread": "%thread",
+                            "correlation-id": "%X{X-Correlation-Id}",
+                            "request-id": "%X{request-id}",
+                            "message": "%message",
+                            "exception": "%exception",
+                            "class": "%class",
+                            "method": "%method",
+                            "line": "%L",
+                            "application": "${applicationName}"
+                            }
+                        </pattern>
+                    </pattern>
+                </providers>
+            </encoder>
+        </appender>
+
+        <include resource="loggers-common.xml"/>
+
+        <root level="INFO">
+            <appender-ref ref="ELASTIC_CONSOLE_APPENDER"/>
+        </root>
+    </springProfile>
+</configuration>
