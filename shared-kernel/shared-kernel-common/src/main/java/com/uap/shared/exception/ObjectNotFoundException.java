@@ -29,6 +29,10 @@ public class ObjectNotFoundException extends BaseException {
 		return create(String.valueOf(uid), ObjectFieldName.UID, objectClass.getSimpleName());
 	}
 
+	public static ObjectNotFoundException byUuid(@Nullable UUID uid, @NonNull Class<?> objectClass) {
+		return create(String.valueOf(uid), ObjectFieldName.UUID, objectClass.getSimpleName());
+	}
+
 	public static ObjectNotFoundException byFieldName(@Nullable String fieldValue,
 													  @NonNull ObjectFieldName fieldName,
 													  @NonNull Class<?> objectClass) {

@@ -1,24 +1,45 @@
 package com.uap.shared.messaging.mapper;
 
 import com.uap.avro.saga.SagaDefinition;
+import com.uap.avro.saga.SagaStatus;
 import com.uap.avro.saga.SagaStep;
 import com.uap.shared.messaging.model.SagaDetail;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import com.uap.shared.util.UuidProvider;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
-import static org.mapstruct.MappingConstants.ComponentModel.SPRING;
+import java.util.List;
+import java.util.UUID;
 
-@Mapper(componentModel = SPRING)
-public interface SagaMapper {
+import static com.uap.avro.saga.SagaStepStatus.PENDING;
 
-	@Mapping(target = "uuid", expression = "java(java.util.UUID.randomUUID())")
-	@Mapping(target = "sagaName", source = "sagaDetail.sagaName")
-	@Mapping(target = "sagaStatus", expression = "java(com.uap.avro.saga.SagaStatus.NEW)")
-	@Mapping(target = "steps", source = "steps")
-	SagaDefinition map(SagaDetail sagaDetail);
+@Component
+@RequiredArgsConstructor
+public class SagaMapper {
+private final UuidProvider uuidProvider;
 
-	@Mapping(target = "uuid", expression = "java(java.util.UUID.randomUUID())")
-	@Mapping(target = "status", expression = "java(com.uap.avro.saga.SagaStepStatus.PENDING)")
-	SagaStep map(com.uap.shared.messaging.model.SagaStep sagaStep);
+	public SagaDefinition map(SagaDetail sagaDetail) {
+		List<SagaStep> avroSteps = sagaDetail.getSteps().stream()
+			.map(this::mapSagaStep)
+			.toList();
 
+		return SagaDefinition.newBuilder()
+			.setUuid(uuidProvider.getUuid())
+			.setSagaName(sagaDetail.getSagaName())
+			.setSagaStatus(SagaStatus.NEW)
+			.setSteps(avroSteps)
+			.build();
+	}
+
+	public com.uap.avro.saga.SagaStep mapSagaStep(com.uap.shared.messaging.model.SagaStep sagaStep) {
+		return SagaStep.newBuilder()
+			.setUuid(uuidProvider.getUuid())
+			.setStepName(sagaStep.getStepName())
+			.setTopicName(sagaStep.getTopicName())
+			.setServiceName(sagaStep.getServiceName())
+			.setStatus(PENDING)
+			.setCompensatable(sagaStep.isCompensatable())
+			.setCompensationStep(sagaStep.getCompensationStep())
+			.build();
+	}
 }

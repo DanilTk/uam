@@ -10,6 +10,27 @@ spring:
   application:
     name: beta-service
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/uap
+    username: uap_admin
+    password: pass
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        default_schema: beta_service
+      show-sql: false
+    open-in-view: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: beta_service
+    parameters:
+      schema: beta_service
+
   cloud:
     stream:
       default:

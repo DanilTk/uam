@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: ddl/20250115-001-create-order-table.yaml
+      relativeToChangelogFile: true

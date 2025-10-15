@@ -49,7 +49,6 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
     default-schema: quartz
-    liquibase-schema: quartz
 
   cloud:
     function:

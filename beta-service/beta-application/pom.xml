@@ -20,6 +20,12 @@
 
     <dependency>
       <groupId>com.uap</groupId>
+      <artifactId>beta-data</artifactId>
+      <version>${revision}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.uap</groupId>
       <artifactId>beta-messaging</artifactId>
       <version>${revision}</version>
     </dependency>

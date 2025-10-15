@@ -15,6 +15,7 @@
   <modules>
     <module>beta-application</module>
     <module>beta-domain</module>
+    <module>beta-data</module>
     <module>beta-messaging</module>
   </modules>
 </project>

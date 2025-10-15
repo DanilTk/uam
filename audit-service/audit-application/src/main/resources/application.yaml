@@ -28,8 +28,6 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
     default-schema: audit_service
-    parameters:
-      schema: audit_service
 
   cloud:
     stream:

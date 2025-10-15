@@ -1,5 +1,6 @@
 package com.uap.shared.web.filter;
 
+import com.uap.shared.util.UuidProvider;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -7,6 +8,7 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.core.annotation.Order;
@@ -23,7 +25,9 @@ import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
 
 @Component
 @Order(HIGHEST_PRECEDENCE)
+@RequiredArgsConstructor
 public class CorrelationIdFilter implements Filter {
+	private final UuidProvider uuidProvider;
 
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException,
@@ -35,7 +39,7 @@ public class CorrelationIdFilter implements Filter {
 
 			String correlationId = httpRequest.getHeader(CORRELATION_ID_HEADER);
 			if (StringUtils.isBlank(correlationId)) {
-				correlationId = UUID.randomUUID().toString();
+				correlationId = uuidProvider.getUuid().toString();
 			}
 
 			MDC.put(CORRELATION_ID_HEADER, correlationId);
