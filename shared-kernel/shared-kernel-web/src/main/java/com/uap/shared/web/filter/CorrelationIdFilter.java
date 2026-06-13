@@ -19,6 +19,7 @@ import static com.google.common.net.HttpHeaders.X_FORWARDED_FOR;
 import static com.uap.shared.constant.AppConstant.CORRELATION_ID_HEADER;
 import static com.uap.shared.constant.AppConstant.IP;
 import static com.uap.shared.constant.AppConstant.REAL_IP;
+import static com.uap.shared.constant.AppConstant.REQUEST_ID_HEADER;
 import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
 
 @Component
@@ -40,6 +41,14 @@ public class CorrelationIdFilter implements Filter {
 
 			MDC.put(CORRELATION_ID_HEADER, correlationId);
 			httpResponse.setHeader(CORRELATION_ID_HEADER, correlationId);
+
+			String requestId = httpRequest.getHeader(REQUEST_ID_HEADER);
+			if (StringUtils.isBlank(requestId)) {
+				requestId = UUID.randomUUID().toString();
+			}
+
+			MDC.put(REQUEST_ID_HEADER, requestId);
+			httpResponse.setHeader(REQUEST_ID_HEADER, requestId);
 
 			String requestIp = extractClientIp(httpRequest);
 			MDC.put(IP, requestIp);
